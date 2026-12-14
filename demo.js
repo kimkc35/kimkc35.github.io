@@ -1,5 +1,5 @@
 const field = document.querySelector('#cmd')
-const minutes = document.querySelector('#minutes')
+
 function search() {
   const key = field.value.toLowerCase().replace(/\s+/g, '')
   const downForward = /^(?:3|↘|아래앞|d\/?f)\+?(?:rp|2|오른손)$/
@@ -9,33 +9,34 @@ function search() {
     : '예제에 없는 입력입니다. 위 버튼을 눌러보세요.'
   document.querySelector('#match').textContent = found
 }
-function wake() {
-  const time = '07:' + minutes.value.padStart(2, '0')
-  document.querySelector('#late').textContent = time + (minutes.valueAsNumber > 5 ? ' · 지각' : ' · 허용 시간 이내')
-}
-for (const button of document.querySelectorAll('.chips button')) {
+
+for (const button of document.querySelectorAll('#tk8 button')) {
   button.onclick = () => { field.value = button.textContent; search() }
 }
 field.oninput = search
-minutes.oninput = wake
 search()
-wake()
-const events = document.querySelector('#events')
-const shows = ['봄 정기 공연', '여름 합동 공연']
-let active = 0
-function list() {
-  events.innerHTML = '<div class="chips"><button>내 팀</button><button>전체 모임</button></div><p></p><button>상세 보기 →</button>'
-  const buttons = events.querySelectorAll('button')
-  for(let i=0;i<2;i++){
-    buttons[i].setAttribute('aria-pressed',String(i===active))
-    buttons[i].onclick=()=>{active=i;list();events.querySelectorAll('button')[i].focus()}
+
+function bindChoices(selector, render) {
+  const buttons = document.querySelectorAll(selector + ' button')
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
+    render(index)
   }
-  events.querySelector('p').textContent = shows[active]
-  buttons[2].onclick=()=>{
-    events.innerHTML='<p></p><button>← 목록으로</button>'
-    events.querySelector('p').textContent=shows[active]+(active?' · 8월 9일 오후 5시':' · 4월 4일 오후 6시')
-    events.querySelector('button').onclick=()=>{list();events.querySelectorAll('button')[2].focus()}
-    events.querySelector('button').focus()
-  }
+  buttons.forEach((button, i) => button.onclick = () => select(i))
+  select(0)
 }
-list()
+bindChoices('#roles', index => {
+  document.querySelector('#request').textContent = index
+    ? '팀 7 · 기타 파트 합류 신청'
+    : '모임 7 · 밴드 동아리 가입 신청'
+})
+bindChoices('#timing', index => {
+  const steps = ['경기 종료', '영상 시작', '영상 완료', '로비 복귀']
+  steps.splice(index ? 2 : 1, 0, '호스트 이탈')
+  document.querySelector('#flow').replaceChildren(...steps.map(text => {
+    const item = document.createElement('li')
+    item.textContent = text
+    if (text === '호스트 이탈') item.className = 'accent'
+    return item
+  }))
+})

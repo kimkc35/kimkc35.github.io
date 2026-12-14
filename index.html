@@ -1,39 +1,34 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kimkc35 · 프로젝트 노트</title>
+<title>kimkc35 · 세 프로젝트의 개발 기록</title>
 <link rel="stylesheet" href="style.css">
 <header><a href="#">◩ &nbsp; kimkc35</a><a href="https://github.com/kimkc35">GitHub ↗</a></header>
 <main>
-<section><small>SELECTED WORK &nbsp; / &nbsp; MOBILE + WEB</small>
-<h1>어떻게 입력해도<br>같은 기술을 찾도록.</h1>
-<p>철권에서 오른손은 숫자 2로도, RP로도 씁니다. TK8 FRAMEDATA를 만들면서 같은 동작을 다르게 쓰는 사람들을 위해 검색 규칙을 다듬었습니다.</p>
-<a href="https://play.google.com/store/apps/details?id=com.tk8.framedata">Google Play에서 보기 ↗</a></section>
-<article id="tk8"><div><small>01 &nbsp; / &nbsp; FLUTTER · DART</small><h2>TK8 FRAMEDATA</h2>
-<p>방향과 버튼 표기는 통일하되, 동시에 누르기와 차례로 누르기는 구별합니다. 가령 1+2와 1,2를 같은 값으로 처리하면 엉뚱한 기술이 검색됩니다.</p>
-<p>기술 데이터 실측과 검증, 커맨드 키패드, 필터, Android 배포를 진행했습니다.</p></div>
-<div class="panel"><small>검색 규칙 체험 · 축약 예제</small>
+<section><small>SELECTED WORK &nbsp; / &nbsp; 01 — 03</small>
+<h1>첫 앱에서 배운 객체,<br>팀에서 배운 대화.</h1>
+<p>기술 하나를 어떻게 저장할지 고민하며 첫 앱을 만들었습니다. 이후 밴드 서비스에서는 백엔드와 응답의 의미를 맞추고, 친구의 졸업작품에서는 멀티플레이 게임의 종료 흐름을 다뤘습니다.</p>
+<nav><a href="#tk8">01 TK8 FRAMEDATA</a><a href="#moyeorock">02 모여락</a><a href="#trashriot">03 TRASHRIOT</a></nav></section>
+<article id="tk8"><div><small>01 &nbsp; / &nbsp; FIRST APP · FLUTTER · DART</small><h2>TK8 FRAMEDATA</h2>
+<p>철권 8의 기술과 프레임 정보를 검색하는 제 첫 앱입니다. 처음에는 캐릭터마다 기술을 Map에 담았습니다. 이후 기술 하나를 MoveInfo 객체로 만들고, Character가 기술을 종류별로 관리하도록 바꿨습니다. 이 과정에서 클래스와 캡슐화를 배웠습니다.</p>
+<p>처음엔 TXT로 저장했습니다. 이후 Extractor를 만들어 JSON으로 저장하면서, 파일을 읽는 시점도 정했습니다. 앱을 시작하거나 언어를 바꿀 때 공통 로더에서 읽고, 전부 성공해야 화면에 반영합니다.</p>
+<nav><a href="https://github.com/kimkc35/TK8-FRAMEDATA">Dart 예제 ↗</a><a href="https://play.google.com/store/apps/details?id=com.tk8.framedata">Google Play ↗</a></nav></div>
+<div class="panel"><small>커맨드 검색 · 축약 예제</small><h3>표기가 달라도 같은 기술일까요?</h3>
 <label for="cmd">검색할 커맨드</label><input id="cmd" value="↘RP" maxlength="50" autocomplete="off" spellcheck="false">
 <div class="chips"><button>3rp</button><button>아래 앞 오른손</button><button>1+2</button><button>1,2</button></div>
-<output id="match" aria-live="polite"></output></div></article>
-<article id="moyeorock"><div><small>02 &nbsp; / &nbsp; REACT · TYPESCRIPT · TEAM</small><h2>모여락</h2>
-<p>밴드 팀과 모임, 공연 일정을 관리하는 모바일 PWA입니다. 일정 화면과 모집 게시판, 카카오 로그인과 온보딩을 작업했습니다. 모바일 화면의 터치와 스크롤, 하단 시트 전환을 다듬고 홈에서 추천 데이터가 비어 있을 때의 오류를 수정했습니다.</p>
-<p>화면을 오갈 때 탐색 상태가 유지되도록 개선했습니다. 아래 예제에서 탭을 바꾸고 상세 화면을 열었다가 목록으로 돌아와 보세요.</p><p><strong>프론트엔드 · 작성한 PR 20건 병합</strong></p></div>
-<div class="paper"><small>화면 상태 복원 · 가상 일정</small>
-<h3>공연 캘린더</h3><div id="events"></div></div></article>
-<article id="alarm"><div><small>03 &nbsp; / &nbsp; FLUTTER · KOTLIN · WEBRTC</small><h2>서로알람</h2>
-<p>친구와 기상 시간을 약속하고 통화로 서로 깨우는 Android 앱입니다. 기상 규칙과 운영 흐름을 설계하고 AI와 함께 구현했습니다.</p>
-<p>알람이 여러 개여도 통화가 속한 약속과 예정 시각을 기준으로 해당 회차를 찾습니다. 실기기 두 대의 통화 검증은 남아 있습니다.</p></div>
-<div class="panel"><small>기상 규칙 체험 · 유예 5분</small><h3>07:00 약속에 몇 분 늦었나요?</h3>
-<label for="minutes">기상 시간 조절</label><input id="minutes" type="range" min="0" max="12" value="5">
-<output id="late" aria-live="polite"></output><p>유예 시간이 끝나는 순간까지는 허용합니다. 실제 판정은 서버에서 처리합니다.</p></div></article>
-<article id="quiz"><div><small>04 &nbsp; / &nbsp; REACT · TYPESCRIPT · VITE</small><h2>Java Quiz Practice</h2><p>복수 정답 퀴즈에서 놓친 정답과 잘못 고른 보기를 따로 표시합니다. 틀린 문제는 브라우저에 저장해 다시 풀 수 있습니다.</p>
-<a href="https://kimkc35.github.io/OOP-Quiz/">6문제 풀어보기 ↗</a>　<a href="https://github.com/kimkc35/OOP-Quiz">소스 코드 ↗</a></div><a href="https://kimkc35.github.io/OOP-Quiz/"><img src="quiz.png" alt="Java Quiz Practice 실제 풀이 화면"></a></article>
-<section id="notes"><small>ENGINEERING NOTES</small><h2>프로젝트에서 만난 문제들</h2>
-<details><summary>TrashRiot · 호스트가 먼저 떠나면?</summary><p>Unity와 Netcode를 사용한 팀 게임입니다. 참가자의 엔딩 영상이 끊기는 문제를 제보하고 첫 경기와 재경기를 나눠 확인하도록 검증 조건을 정했습니다. Windows 빌드에서 호스트 이탈 뒤 참가자 엔딩 재생을 확인한 기록이 있습니다.</p></details>
-<details><summary>기술표 OCR · 흐르는 글자를 읽는 방법</summary><p>Python, OpenCV, ONNX로 기술 이름과 아이콘을 영역별로 읽었습니다. 긴 이름이 가로로 흐르면 한 프레임에서 전체 이름이 보이지 않습니다. 스크롤 구간을 따로 처리하고 인식 신뢰도가 낮은 결과를 검토 대상으로 남겨 전체 목록을 다시 읽는 부담을 줄였습니다.</p></details>
-<details><summary>골목 중고상점 · 대화와 정산 분리하기</summary><p>Java 17과 로컬 Ollama를 연결한 콘솔 게임입니다. 직접 플레이하다 흥정 중 언급한 가격과 실제 정산액이 어긋나는 문제를 발견했습니다. 거래 규칙을 정하고 AI와 함께 대사와 구매 요청 금액을 분리했습니다. 모델 테스트에서는 31,000원에 거래가 성사된 경우와 가격 차이로 손님이 떠난 경우를 확인했습니다.</p></details>
-<details><summary>모임 아카이브 · 장소 삭제와 복원</summary><p>Next.js와 Supabase 기반의 비공개 사진·영상 아카이브입니다. 날짜와 장소로 기록을 찾고 장소를 추가하거나 복원하는 흐름을 구현했습니다. 장소를 삭제한 뒤 복원했을 때 다시 조회되는지 확인했습니다. 멤버와 위치 정보 보호를 위해 운영 화면은 공개하지 않습니다.</p></details>
-</section></main><footer>kimkc35 &nbsp; / &nbsp; 일부 프로젝트는 AI 개발 도구와 함께 구현했습니다. 체험 예제는 공개용으로 재구성했습니다.</footer>
+<output id="match" aria-live="polite"></output><p>1+2와 1,2를 번갈아 눌러 보세요. 동시에 누르는 입력과 순서대로 누르는 입력은 구분합니다.</p></div></article>
+<article id="moyeorock"><div><small>02 &nbsp; / &nbsp; TEAM · REACT · TYPESCRIPT</small><h2>모여락</h2>
+<p>밴드 팀과 모임, 공연 일정을 관리하는 모바일 웹 서비스입니다. 프론트엔드에서 일정과 모집 게시판, 카카오 로그인과 온보딩을 작업했고 제가 작성한 PR 20건이 병합됐습니다.</p>
+<p>한 사람이 모임장과 팀장을 겸하면 ‘받은 신청’에는 어떤 목록이 보여야 할까요? 로그인한 계정의 조회 문제를 다루면서, 백엔드와 프론트엔드가 역할별 예시를 놓고 응답의 의미를 맞추는 게 중요하다는 걸 배웠습니다.</p>
+<a href="https://github.com/kimkc35/Moyeorock-Frontend">TypeScript 예제 ↗</a></div>
+<div class="paper"><small>받은 신청 · 가상 계정</small><h3>같은 계정, 두 가지 역할</h3>
+<div class="chips" id="roles"><button>모임장</button><button>팀장</button></div>
+<p id="request" aria-live="polite"></p><em>두 대상의 ID는 모두 7입니다. 대상 종류까지 함께 확인해야 신청이 섞이지 않습니다.</em></div></article>
+<article id="trashriot"><div><small>03 &nbsp; / &nbsp; GAMEPLAY · UNITY · C#</small><h2>TRASHRIOT</h2>
+<p>친구의 졸업작품인 멀티플레이 게임에 프로그래밍으로 참여했습니다. 짧게 눌렀을 때의 쓰레기 흡입과 분리수거 튜토리얼이 80%에서 멈추는 문제를 다뤘습니다.</p>
+<p>경기가 끝나도 참가자의 엔딩 영상은 아직 끝나지 않았을 수 있습니다. 첫 경기와 재경기에서 호스트가 떠나는 순간을 달리해 참가자가 영상을 보고 정상적으로 복귀하는지 확인했습니다.</p>
+<a href="https://github.com/kimkc35/TRASHRIOT">C# 예제 ↗</a></div>
+<div class="panel"><small>참가자 화면 · 상태 전이 예제</small><h3>호스트가 언제 나갔나요?</h3>
+<div class="chips" id="timing"><button>재생 전</button><button>재생 중</button></div>
+<ol id="flow" aria-live="polite"></ol></div></article>
+</main><footer>kimkc35 &nbsp; / &nbsp; 세 예제는 공개용으로 재구성했습니다. 개발 과정에서 AI 도구를 활용했습니다.</footer>
 <script src="demo.js"></script></html>
-
-
