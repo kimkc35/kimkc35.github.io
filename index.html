@@ -1,34 +1,83 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kimkc35 · 세 프로젝트의 개발 기록</title>
-<link rel="stylesheet" href="style.css">
-<header><a href="#">◩ &nbsp; kimkc35</a><a href="https://github.com/kimkc35">GitHub ↗</a></header>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf8ef">
+<title>kimkc35의 작업 노트</title>
+<meta name="description" content="첫 앱 TK8 FRAMEDATA, 밴드 서비스 모여락, 멀티플레이 게임 TRASHRIOT을 만들면서 배운 것들.">
+<meta property="og:image" content="https://kimkc35.github.io/cat.webp">
+<link rel="icon" href="ink.svg">
+<link rel="preload" href="notes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=ink">
+</head>
+<body id="top">
+<header>
+  <a class="mark" href="#top"><img src="ink.svg" alt="" width="40" height="40">kimkc35</a>
+  <nav><a href="#works">작업 목록</a><a href="https://github.com/kimkc35">GitHub ↗</a></nav>
+</header>
 <main>
-<section><small>SELECTED WORK &nbsp; / &nbsp; 01 — 03</small>
-<h1>첫 앱에서 배운 객체,<br>팀에서 배운 대화.</h1>
-<p>기술 하나를 어떻게 저장할지 고민하며 첫 앱을 만들었습니다. 이후 밴드 서비스에서는 백엔드와 응답의 의미를 맞추고, 친구의 졸업작품에서는 멀티플레이 게임의 종료 흐름을 다뤘습니다.</p>
-<nav><a href="#tk8">01 TK8 FRAMEDATA</a><a href="#moyeorock">02 모여락</a><a href="#trashriot">03 TRASHRIOT</a></nav></section>
-<article id="tk8"><div><small>01 &nbsp; / &nbsp; FIRST APP · FLUTTER · DART</small><h2>TK8 FRAMEDATA</h2>
-<p>철권 8의 기술과 프레임 정보를 검색하는 제 첫 앱입니다. 처음에는 캐릭터마다 기술을 Map에 담았습니다. 이후 기술 하나를 MoveInfo 객체로 만들고, Character가 기술을 종류별로 관리하도록 바꿨습니다. 이 과정에서 클래스와 캡슐화를 배웠습니다.</p>
-<p>처음엔 TXT로 저장했습니다. 이후 Extractor를 만들어 JSON으로 저장하면서, 파일을 읽는 시점도 정했습니다. 앱을 시작하거나 언어를 바꿀 때 공통 로더에서 읽고, 전부 성공해야 화면에 반영합니다.</p>
-<nav><a href="https://github.com/kimkc35/TK8-FRAMEDATA">Dart 예제 ↗</a><a href="https://play.google.com/store/apps/details?id=com.tk8.framedata">Google Play ↗</a></nav></div>
-<div class="panel"><small>커맨드 검색 · 축약 예제</small><h3>표기가 달라도 같은 기술일까요?</h3>
-<label for="cmd">검색할 커맨드</label><input id="cmd" value="↘RP" maxlength="50" autocomplete="off" spellcheck="false">
-<div class="chips"><button>3rp</button><button>아래 앞 오른손</button><button>1+2</button><button>1,2</button></div>
-<output id="match" aria-live="polite"></output><p>1+2와 1,2를 번갈아 눌러 보세요. 동시에 누르는 입력과 순서대로 누르는 입력은 구분합니다.</p></div></article>
-<article id="moyeorock"><div><small>02 &nbsp; / &nbsp; TEAM · REACT · TYPESCRIPT</small><h2>모여락</h2>
-<p>밴드 팀과 모임, 공연 일정을 관리하는 모바일 웹 서비스입니다. 프론트엔드에서 일정과 모집 게시판, 카카오 로그인과 온보딩을 작업했고 제가 작성한 PR 20건이 병합됐습니다.</p>
-<p>한 사람이 모임장과 팀장을 겸하면 ‘받은 신청’에는 어떤 목록이 보여야 할까요? 로그인한 계정의 조회 문제를 다루면서, 백엔드와 프론트엔드가 역할별 예시를 놓고 응답의 의미를 맞추는 게 중요하다는 걸 배웠습니다.</p>
-<a href="https://github.com/kimkc35/Moyeorock-Frontend">TypeScript 예제 ↗</a></div>
-<div class="paper"><small>받은 신청 · 가상 계정</small><h3>같은 계정, 두 가지 역할</h3>
-<div class="chips" id="roles"><button>모임장</button><button>팀장</button></div>
-<p id="request" aria-live="polite"></p><em>두 대상의 ID는 모두 7입니다. 대상 종류까지 함께 확인해야 신청이 섞이지 않습니다.</em></div></article>
-<article id="trashriot"><div><small>03 &nbsp; / &nbsp; GAMEPLAY · UNITY · C#</small><h2>TRASHRIOT</h2>
-<p>친구의 졸업작품인 멀티플레이 게임에 프로그래밍으로 참여했습니다. 짧게 눌렀을 때의 쓰레기 흡입과 분리수거 튜토리얼이 80%에서 멈추는 문제를 다뤘습니다.</p>
-<p>경기가 끝나도 참가자의 엔딩 영상은 아직 끝나지 않았을 수 있습니다. 첫 경기와 재경기에서 호스트가 떠나는 순간을 달리해 참가자가 영상을 보고 정상적으로 복귀하는지 확인했습니다.</p>
-<a href="https://github.com/kimkc35/TRASHRIOT">C# 예제 ↗</a></div>
-<div class="panel"><small>참가자 화면 · 상태 전이 예제</small><h3>호스트가 언제 나갔나요?</h3>
-<div class="chips" id="timing"><button>재생 전</button><button>재생 중</button></div>
-<ol id="flow" aria-live="polite"></ol></div></article>
-</main><footer>kimkc35 &nbsp; / &nbsp; 세 예제는 공개용으로 재구성했습니다. 개발 과정에서 AI 도구를 활용했습니다.</footer>
-<script src="demo.js"></script></html>
+  <section class="intro">
+    <div>
+      <h1>처음 만든 앱은<br><span>철권 기술표</span>예요.</h1>
+      <p>안녕하세요, kimkc35입니다.<br>첫 앱부터 친구의 졸업작품까지, 만들면서<br class="wide"> 오래 고민했던 문제들을 모아봤어요.</p>
+    </div>
+    <img fetchpriority="high" src="cat.webp" width="1536" height="1024" alt="헤드폰을 낀 고양이가 앰프와 재활용 통 사이에서 조이스틱을 조작하는 그림">
+  </section>
+  <nav id="works" aria-label="프로젝트 바로가기">
+    <a href="#tk8"><i>01</i> TK8 FRAMEDATA <b>↓</b></a>
+    <a href="#moyeorock"><i>02</i> 모여락 <b>↓</b></a>
+    <a href="#trashriot"><i>03</i> TRASHRIOT <b>↓</b></a>
+  </nav>
+  <article id="tk8">
+    <div class="story">
+      <div class="meta"><i>01</i> 첫 앱 &nbsp; / &nbsp; Flutter, Dart</div>
+      <h2>TK8 FRAMEDATA</h2>
+      <p>철권 8의 기술과 프레임 정보를 검색하는 앱이에요. 처음에는 캐릭터별 기술을 전부 Map에 넣었어요. 기술 하나를 <code>MoveInfo</code>라는 객체로 만들고 <code>Character</code>가 기술 목록을 관리하게 바꾸면서 클래스와 캡슐화를 배웠습니다.</p>
+      <p>처음엔 TXT에 저장하던 기술 정보도 직접 만든 Extractor로 뽑아 JSON에 담았어요. 그다음 고민은 ‘이 파일들을 언제 읽지?’였어요. 지금은 앱을 시작하거나 언어를 바꿀 때 읽고, 모든 파일을 정상적으로 불러오면 화면에 한 번에 반영합니다.</p>
+      <nav><a href="https://play.google.com/store/apps/details?id=com.tk8.framedata">Google Play ↗</a><a href="https://github.com/kimkc35/TK8-FRAMEDATA">개발 기록과 Dart 코드 ↗</a></nav>
+    </div>
+    <aside>
+      <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M8 33 50 28 65 41 21 48 8 33V44L21 56 65 49V41M21 48V56M24 36 20 17"/><circle cx="19" cy="12" r="9"/><circle cx="41" cy="37" r="3"/><circle cx="51" cy="35" r="3"/></svg>
+      <h3><label for="cmd">같은 기술을 다르게 적어 보면?</label></h3>
+      <input id="cmd" value="↘RP" maxlength="50" autocomplete="off" spellcheck="false">
+      <div class="chips"><button>3rp</button><button>아래 앞 오른손</button><button>1+2</button><button>1,2</button></div>
+      <output id="match" aria-live="polite"></output>
+      <p>1+2와 1,2도 눌러 보세요. 동시에 누르는지, 차례로 누르는지에 따라 입력이 달라져요.</p>
+    </aside>
+  </article>
+  <article id="moyeorock">
+    <div class="story">
+      <div class="meta"><i>02</i> 팀 프로젝트 &nbsp; / &nbsp; React, TypeScript</div>
+      <h2>모여락</h2>
+      <p>밴드 팀과 모임, 공연 일정을 관리하는 모바일 웹 서비스예요. 프론트엔드를 맡아 일정 화면과 모집 게시판, 카카오 로그인과 온보딩을 작업했어요. 제가 작성한 PR 중 20건이 병합됐습니다.</p>
+      <p>체험 모드에선 잘 보이던 ‘받은 신청’ 목록이 로그인하면 제대로 뜨지 않았어요. 한 사람이 모임장과 팀장을 겸하면 어떤 신청을 보여 줘야 할까요? 이 문제를 다루며 백엔드와 프론트엔드가 실제 사례를 놓고 조회 기준을 함께 정하는 게 얼마나 중요한지 배웠습니다.</p>
+      <nav><a href="https://github.com/kimkc35/Moyeorock-Frontend">개발 기록과 TypeScript 코드 ↗</a></nav>
+    </div>
+    <aside>
+      <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M23 43 19 13 53 4 57 36M20 20 54 11"/><ellipse cx="15" cy="45" rx="9" ry="6" transform="rotate(-24 15 45)"/><ellipse cx="49" cy="38" rx="9" ry="6" transform="rotate(-24 49 38)"/><path d="M61 18L67 14M63 24H69"/></svg>
+      <h3>누구에게 온 신청일까요?</h3>
+      <div class="chips" id="roles"><button>모임장</button><button>팀장</button></div>
+      <output id="request" aria-live="polite"></output>
+      <p>같은 계정으로 역할만 바꿔 보세요. 모임과 팀의 ID가 모두 7이라서, 대상의 종류까지 확인해야 해요.</p>
+    </aside>
+  </article>
+  <article id="trashriot">
+    <div class="story">
+      <div class="meta"><i>03</i> 게임 프로그래밍 &nbsp; / &nbsp; Unity, C#</div>
+      <h2>TRASHRIOT</h2>
+      <p>친구의 졸업작품인 멀티플레이 게임에 프로그래밍으로 참여했어요. 버튼을 짧게 눌렀을 때의 쓰레기 흡입 동작과 분리수거 튜토리얼이 80%에서 멈추는 문제를 다뤘습니다.</p>
+      <p>경기가 끝났다고 모두가 엔딩을 다 본 건 아니었어요. 첫 경기에서는 영상이 시작되기 전에, 재경기에서는 재생 도중에 호스트가 나가도록 했어요. 두 경우 모두 참가자가 영상을 끝까지 보고 로비에 돌아오는지 확인했습니다.</p>
+      <nav><a href="https://github.com/kimkc35/TRASHRIOT">개발 기록과 C# 코드 ↗</a></nav>
+    </div>
+    <aside>
+      <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M16 22 22 54 50 56 56 24ZM27 31 29 46M38 30 37 48M48 31 45 45"/><path d="M9 16 56 6 59 12 10 22Z" fill="var(--red)"/><path d="M24 12 23 6 37 3 39 9M61 20 68 16M60 26 67 28"/></svg>
+      <h3>호스트가 언제 나갔나요?</h3>
+      <div class="chips" id="timing"><button>재생 전</button><button>재생 중</button></div>
+      <ol id="flow" aria-live="polite"></ol>
+    </aside>
+  </article>
+</main>
+<footer><span>직접 눌러 보는 예제는 가상 데이터로 재구성했어요.<br>코드와 삽화 제작에 AI 도구를 활용했습니다.</span><a href="#top">맨 위로 ↑</a></footer>
+<script src="demo.js"></script>
+</body></html>
