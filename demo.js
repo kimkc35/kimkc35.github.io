@@ -4,7 +4,8 @@ function search() {
   const key = field.value.toLowerCase().replace(/\s+/g, '')
   const downForward = /^(?:3|↘|아래앞|d\/?f)\+?(?:rp|2|오른손)$/
   const found = downForward.test(key) ? 'd/f+2 · 오른쪽 아래 + 오른손'
-    : key === '1+2' ? '1+2 · 양손 동시에'
+    : ['6ap','→ap','f+1+2'].includes(key) ? 'f+1+2 · 앞 방향 + 양손'
+    : key === '1+2' || key === 'ap' ? '1+2 · 양손 동시에'
     : key === '1,2' ? '1,2 · 왼손 다음 오른손'
     : '예제에 없는 입력입니다. 위 버튼을 눌러보세요.'
   document.querySelector('#match').textContent = found

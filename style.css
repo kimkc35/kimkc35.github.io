@@ -1,4 +1,4 @@
-@font-face{font-family:Notes;src:url(notes.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Notes;src:url(notes.woff2?v=2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#24211d;--red:#ff5022;--paper:#fbf8ef;--rust:#b13510}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);font:16px/1.7 Notes,system-ui,sans-serif;word-break:keep-all;letter-spacing:-.02em;scroll-behavior:smooth}
