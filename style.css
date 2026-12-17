@@ -1,4 +1,4 @@
-@font-face{font-family:Notes;src:url(notes.woff2?v=3) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Notes;src:url(notes.woff2?v=4) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#24211d;--red:#ff5022;--paper:#fbf8ef;--rust:#b13510}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);font:16px/1.7 Notes,system-ui,sans-serif;word-break:keep-all;letter-spacing:-.02em;scroll-behavior:smooth}
@@ -88,3 +88,15 @@ footer a{white-space:nowrap}
   .chips{gap:6px}
   button{font-size:14px;padding-inline:8px}
 }
+
+.lead{font-size:clamp(20px,2vw,26px);color:var(--rust);margin:0 0 18px;text-wrap:balance}
+.story h2{margin-bottom:12px}
+details{border-top:1px dashed #8f8676;margin-top:24px;padding-top:14px}
+summary{cursor:pointer;font-weight:700;font-size:16px}
+summary:focus-visible{outline:3px solid #006e70;outline-offset:3px}
+output span{display:block;font-size:15px;font-weight:500;margin-top:8px}
+#round{margin-bottom:12px;color:var(--rust);font-weight:700}
+#flow li{border-left:1px solid #a5afbe;padding-left:14px}
+#flow li:last-child{font-weight:750}
+aside:has(details[open]){transform:none}
+@media(max-width:480px){.chips{gap:7px}button{font-size:14px;padding:7px 9px}}

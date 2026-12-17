@@ -11,7 +11,7 @@ function search() {
   document.querySelector('#match').textContent = found
 }
 
-for (const button of document.querySelectorAll('#tk8 button')) {
+for (const button of document.querySelectorAll('#tk8 details button')) {
   button.onclick = () => { field.value = button.textContent; search() }
 }
 field.oninput = search
@@ -32,6 +32,7 @@ bindChoices('#roles', index => {
     : '모임 7 · 밴드 동아리 가입 신청'
 })
 bindChoices('#timing', index => {
+  document.querySelector('#round').textContent = index ? '재경기 · 영상 재생 중에 호스트 이탈' : '첫 경기 · 영상 재생 전에 호스트 이탈'
   const steps = ['경기 종료', '영상 시작', '영상 완료', '로비 복귀']
   steps.splice(index ? 2 : 1, 0, '호스트 이탈')
   document.querySelector('#flow').replaceChildren(...steps.map(text => {
@@ -41,3 +42,23 @@ bindChoices('#timing', index => {
     return item
   }))
 })
+
+function compare(id, examples, initial) {
+  bindChoices('#' + id, index => {
+    const [heading, explanation] = examples[index]
+    const note = document.createElement('span')
+    note.textContent = explanation
+    document.getElementById(id + 'Result').replaceChildren(heading, note)
+  })
+  if (initial) document.querySelectorAll('#' + id + ' button')[initial].click()
+}
+compare('classify', [
+  ['일반 8개 · 자세 분류 없음', '필수 분류를 찾지 못해 앱이 시작 단계에서 멈춰요.'],
+  ['일반 8개 · 자세 0개', '앱은 열려도 자세를 선택하면 기술 목록이 비어 있어요.'],
+  ['일반 0개 · 자세 8개', '앱이 열리고 해당 자세에서 기술 8개를 모두 찾을 수 있어요.']
+])
+compare('signup', [
+  ['가입 시작', '계정을 만들고 프로필 입력으로 넘어가요.'],
+  ['본인 확인 → 프로필 이어 쓰기', '계정이 이미 있으니 남은 프로필부터 마저 작성해요.'],
+  ['로그인 → 홈', '이미 프로필이 있으니 바로 공연 일정을 볼 수 있어요.']
+], 1)

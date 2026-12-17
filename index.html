@@ -8,8 +8,8 @@
 <meta name="description" content="첫 앱 TK8 FRAMEDATA, 밴드 서비스 모여락, 멀티플레이 게임 TRASHRIOT을 만들면서 배운 것들.">
 <meta property="og:image" content="https://kimkc35.github.io/cat.webp">
 <link rel="icon" href="ink.svg">
-<link rel="preload" href="notes.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=notes3">
+<link rel="preload" href="notes.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=notes4">
 </head>
 <body id="top">
 <header>
@@ -33,55 +33,71 @@
     <div class="story">
       <div class="meta"><i>01</i> 첫 앱 &nbsp; / &nbsp; Flutter, Dart</div>
       <h2>TK8 FRAMEDATA</h2>
-      <p>철권 8의 기술과 프레임을 찾는 제 첫 앱이에요. 처음엔 기술마다 Map에 이름과 커맨드를 넣고, 화면을 만들 때마다 키를 찾아 값을 꺼냈어요. 기술 하나를 <code>MoveInfo</code>로 묶고 <code>Character</code>가 목록을 관리하게 바꾸면서 클래스와 캡슐화를 배웠습니다.</p>
-      <p>처음엔 TXT에 저장하던 기술 정보를 직접 만든 Extractor로 추출해 JSON에 담았어요. 앱을 켜거나 언어를 바꿀 때 파일을 읽고, 전부 성공한 뒤에 화면을 갱신하도록 했어요.</p>
-      <p>업데이트 뒤에 검색이 불편해졌다는 리뷰가 올라왔어요. 직접 확인해 보니 익숙한 양손 입력인 <code>AP</code>가 검색에서 빠져 있었어요. 그때부터 표기를 통일할 때도 기존 사용자가 평소처럼 <code>6AP</code>를 입력해 같은 기술을 찾을 수 있는지 챙기게 됐습니다.</p>
+      <h3 class="lead">기술 8개는 어디로 갔을까?</h3>
+      <p>철권 8의 기술과 프레임을 찾는 첫 앱이에요. 처음엔 기술마다 Map에서 이름과 커맨드를 꺼냈어요. 기술 하나를 <code>MoveInfo</code>로 묶고 <code>Character</code>가 목록을 관리하게 바꾸면서 클래스와 캡슐화를 배웠어요.</p>
+      <p>TXT에 적던 기술표는 직접 만든 추출기로 JSON에 저장했어요. 앱을 켜거나 언어를 바꿀 때 한꺼번에 읽기로 했는데, 해외 사용자에게 영어로는 앱이 열리지 않는다는 제보가 왔어요.</p>
+      <p>한국어와 영어 파일을 나란히 놓고 보니 밥의 자세 기술 8개가 영문판에선 모두 일반 기술에 들어가 있었어요. 빠진 분류에 빈 목록을 넣어도 앱은 켜져요. 그래도 그 자세를 고른 사람은 기술을 하나도 찾지 못하죠. 그래서 8개를 제자리로 옮겼어요.</p>
       <nav><a href="https://play.google.com/store/apps/details?id=com.tk8.framedata">Google Play ↗</a><a href="https://github.com/kimkc35/TK8-FRAMEDATA">개발 기록과 Dart 코드 ↗</a></nav>
     </div>
     <aside>
       <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M8 33 50 28 65 41 21 48 8 33V44L21 56 65 49V41M21 48V56M24 36 20 17"/><circle cx="19" cy="12" r="9"/><circle cx="41" cy="37" r="3"/><circle cx="51" cy="35" r="3"/></svg>
+      <h3>영문판 데이터 비교</h3>
+      <div class="chips" id="classify"><button>분류 누락</button><button>빈 목록 추가</button><button>8개 이동</button></div>
+      <output id="classifyResult" aria-live="polite"></output>
+      <p>밥의 유나이티드 스텝 기술만 골라 비교했어요.</p>
+      <details><summary>검색창에서 6AP도 찾아보기</summary><p>검색이 불편해졌다는 리뷰를 읽고 확인해 보니 예전부터 쓰던 양손 표기 AP가 빠져 있었어요.</p>
       <h3><label for="cmd">같은 기술을 다르게 적어 보면?</label></h3>
       <input id="cmd" value="6AP" maxlength="50" autocomplete="off" spellcheck="false">
       <div class="chips"><button>6AP</button><button>AP</button><button>3rp</button><button>아래 앞 오른손</button><button>1+2</button><button>1,2</button></div>
       <output id="match" aria-live="polite"></output>
       <p>6은 앞 방향, AP는 양손이에요. AP와 1+2는 같은 입력이지만 1,2는 순서대로 눌러요.</p>
+      </details>
     </aside>
   </article>
   <article id="moyeorock">
     <div class="story">
       <div class="meta"><i>02</i> 팀 프로젝트 &nbsp; / &nbsp; React, TypeScript</div>
       <h2>모여락</h2>
-      <p>모여락은 밴드가 팀을 꾸리고 공연 일정을 관리하는 서비스예요. 프론트는 세 명이었고, 한 사람에게 일이 몰리지 않게 하려면 어떻게 시작해야 할지 고민했어요. 각자 해 본 작업을 공유하고, 제가 공통 화면을 먼저 올린 뒤 페이지별로 브랜치를 나눴습니다.</p>
-      <p>그런데 화면을 나누고 보니 모임 안에도, 밖에도 ‘팀 만들기’가 있었어요. 모임에 속하지 않아도 팀을 꾸릴 수 있었거든요. 그때부터 버튼을 어디에 둘지 정하기 전에 누가 어떤 자격으로 들어와서 무엇을 할 수 있는지 그려 봤어요.</p>
-      <p>백엔드와 대화할 때도 이 구분이 중요했어요. 예를 들어 ‘받은 신청을 보여 주세요’라고만 하면 모임장과 팀장을 겸하는 계정에서 어떤 신청을 불러올지 모호해요. 이제는 같은 계정으로 두 역할을 오갈 때 어떤 결과가 나와야 하는지까지 짚어 봅니다.</p>
-      <p>가입 중 프로필 설정을 그만둔 사람은 계정이 생겼는데도 다시 로그인할 수 없었어요. 팀원과 뒤로 가기를 막는 방법을 논의하다가 이미 나간 사람은 어떻게 돌아올지 생각했어요. 그래서 어느 단계에서 나갔고 서버에 어떤 정보가 남았는지 정리해 백엔드에 확인할 질문을 준비했습니다.</p>
+      <h3 class="lead">프로필을 쓰다 나가면 가입한 걸까?</h3>
+      <p>밴드 팀을 꾸리고 공연 일정을 관리하는 서비스예요. 프론트 세 명이 함께 시작할 기본 화면을 올리고 페이지별로 브랜치를 나눴어요. 저는 일정과 모집 게시판, 카카오 로그인과 온보딩 등을 작업했어요.</p>
+      <p>프로필을 입력하다 나간 사람이 다시 들어오면 로그인이 안 됐어요. 새로 가입하려니 이미 계정이 있다고 했고요. 시연을 앞두고 팀원과 뒤로 가기를 막는 방법을 이야기하다 문득 이미 나간 사람은 어떻게 돌아올지 궁금해졌어요.</p>
+      <p>백엔드에 물어볼 질문을 둘로 나눴어요. 계정은 언제 생기고, 프로필을 다 썼다는 건 어떻게 알 수 있을까요? 같은 사람의 다음 화면을 함께 그려 보니 서로 어떤 정보를 주고받아야 하는지 분명해졌어요.</p>
       <nav><a href="https://github.com/kimkc35/Moyeorock-Frontend">개발 기록과 TypeScript 코드 ↗</a></nav>
     </div>
     <aside>
       <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M23 43 19 13 53 4 57 36M20 20 54 11"/><ellipse cx="15" cy="45" rx="9" ry="6" transform="rotate(-24 15 45)"/><ellipse cx="49" cy="38" rx="9" ry="6" transform="rotate(-24 49 38)"/><path d="M61 18L67 14M63 24H69"/></svg>
+      <h3>다시 앱을 열면 어디로 갈까요?</h3>
+      <div class="chips" id="signup"><button>계정 없음</button><button>프로필 미완성</button><button>가입 완료</button></div>
+      <output id="signupResult" aria-live="polite"></output>
+      <p>당시 문제를 바탕으로 그려 본 복귀 경로예요.</p>
+      <details><summary>모임장과 팀장의 신청함 비교</summary><p>한 사람이 두 역할을 겸할 때는 신청을 받은 대상까지 구분해야 해요.</p>
       <h3>모임장과 팀장을 겸한다면?</h3>
       <div class="chips" id="roles"><button>모임장</button><button>팀장</button></div>
       <output id="request" aria-live="polite"></output>
       <p>역할을 바꿔 보세요. 모임과 팀의 ID가 모두 7이라서, 대상의 종류까지 확인해야 해요.</p>
+      </details>
     </aside>
   </article>
   <article id="trashriot">
     <div class="story">
       <div class="meta"><i>03</i> 게임 프로그래밍 &nbsp; / &nbsp; Unity, C#</div>
       <h2>TRASHRIOT</h2>
-      <p>친구의 졸업작품인 멀티플레이 게임에 프로그래밍으로 참여했어요. 플레이할 때 쓰레기가 공중에 잠깐 떠서 수거가 답답했어요. 처음엔 저도 ‘덜 빨려 들어간다’고 설명했어요.</p>
-      <p>처음 나온 수정안은 계속 흡입하는 동안의 움직임을 다뤘어요. 제가 겪은 건 우클릭을 짧게 눌렀다 떼는 순간이었죠. 그 차이를 짚고 나서야 입력과 해제가 같은 프레임에 일어나는 경우까지 확인할 수 있었어요.</p>
-      <p>엔딩 문제도 누가 몇 번째 판에서 겪었는지부터 나눴습니다. 첫 경기와 재경기에서 호스트가 떠나는 시점을 바꾸고 참가자가 영상을 끝까지 본 뒤 로비로 돌아오는지 확인했어요. 이제는 코드에서 원인 후보를 찾아도 같은 현상이 재현됐는지 따로 확인합니다.</p>
+      <h3 class="lead">우클릭을 누르자마자 뗐을 때</h3>
+      <p>친구의 졸업작품인 멀티플레이 게임에 프로그래밍으로 참여했어요. 쓰레기가 잠깐 공중에 떠서 처음엔 수거가 답답하다고 설명했어요. 첫 수정안은 계속 빨아들이는 동안의 움직임을 다루고 있었어요.</p>
+      <p>제가 겪은 문제는 짧게 한 번 눌렀을 때였어요. 그 차이를 짚고 입력과 해제가 같은 프레임에 들어온 경우까지 확인하도록 했어요.</p>
+      <p>멀티플레이에서도 접속은 잘됐는데 한 판 더 하니 인트로에 모드 선택 화면이 남아 있었어요. 그래서 엔딩 문제를 살필 때는 첫 판에서 바로 재경기까지 이어 가며 호스트가 나간 뒤 참가자가 영상을 끝까지 볼 수 있는지 확인해 달라고 했어요.</p>
       <nav><a href="https://github.com/kimkc35/TRASHRIOT">개발 기록과 C# 코드 ↗</a></nav>
     </div>
     <aside>
       <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M16 22 22 54 50 56 56 24ZM27 31 29 46M38 30 37 48M48 31 45 45"/><path d="M9 16 56 6 59 12 10 22Z" fill="var(--red)"/><path d="M24 12 23 6 37 3 39 9M61 20 68 16M60 26 67 28"/></svg>
-      <h3>호스트가 언제 나갔나요?</h3>
+      <h3>참가자 화면에선 어떻게 됐을까요?</h3>
+      <p id="round"></p>
       <div class="chips" id="timing"><button>재생 전</button><button>재생 중</button></div>
       <ol id="flow" aria-live="polite"></ol>
+      <p>한 PC에서 호스트와 참가자를 따로 실행해 확인한 두 경기예요.</p>
     </aside>
   </article>
 </main>
 <footer><span>직접 눌러 보는 예제는 가상 데이터로 재구성했어요.<br>구현과 테스트, 삽화 제작에 AI 도구를 활용했습니다.</span><a href="#top">맨 위로 ↑</a></footer>
-<script src="demo.js?v=ap"></script>
+<script src="demo.js?v=4"></script>
 </body></html>
