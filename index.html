@@ -8,8 +8,8 @@
 <meta name="description" content="첫 앱 TK8 FRAMEDATA, 밴드 서비스 모여락, 멀티플레이 게임 TRASHRIOT을 만들면서 배운 것들.">
 <meta property="og:image" content="https://kimkc35.github.io/cat.webp">
 <link rel="icon" href="ink.svg">
-<link rel="preload" href="notes.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=notes2">
+<link rel="preload" href="notes.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=notes3">
 </head>
 <body id="top">
 <header>
@@ -51,9 +51,10 @@
     <div class="story">
       <div class="meta"><i>02</i> 팀 프로젝트 &nbsp; / &nbsp; React, TypeScript</div>
       <h2>모여락</h2>
-      <p>밴드 일정과 팀 모집을 관리하는 서비스예요. 처음엔 프론트 팀원들과 각자의 개발 경험을 공유하고, 화면별로 브랜치를 나눠 작업했어요. 저는 일정과 게시판, 카카오 로그인과 온보딩을 맡았습니다.</p>
-      <p>가입 중 프로필을 입력하다 나가면 계정은 생겼는데 다시 로그인할 수 없는 경우가 있었어요. 뒤로 가기를 잠시 막는 방법을 떠올렸지만, 이미 그 상태가 된 사람은 어떻게 돌아올 수 있을까요?</p>
-      <p>팀원과 상의해 가입이 어디까지 진행됐는지, 다시 들어오면 무엇이 막히는지, 시연 전에 서버에서 처리할 수 있는지를 정리했어요. 그 뒤로 백엔드와 이야기할 때는 사용자가 어떤 순서로 움직였고 서버에 무엇이 남았는지부터 짚게 됐어요.</p>
+      <p>모여락은 밴드가 팀을 꾸리고 공연 일정을 관리하는 서비스예요. 프론트는 세 명이었고, 한 사람에게 일이 몰리지 않게 하려면 어떻게 시작해야 할지 고민했어요. 각자 해 본 작업을 공유하고, 제가 공통 화면을 먼저 올린 뒤 페이지별로 브랜치를 나눴습니다.</p>
+      <p>그런데 화면을 나누고 보니 모임 안에도, 밖에도 ‘팀 만들기’가 있었어요. 모임에 속하지 않아도 팀을 꾸릴 수 있었거든요. 그때부터 버튼을 어디에 둘지 정하기 전에 누가 어떤 자격으로 들어와서 무엇을 할 수 있는지 그려 봤어요.</p>
+      <p>백엔드와 대화할 때도 이 구분이 중요했어요. 예를 들어 ‘받은 신청을 보여 주세요’라고만 하면 모임장과 팀장을 겸하는 계정에서 어떤 신청을 불러올지 모호해요. 이제는 같은 계정으로 두 역할을 오갈 때 어떤 결과가 나와야 하는지까지 짚어 봅니다.</p>
+      <p>가입 중 프로필 설정을 그만둔 사람은 계정이 생겼는데도 다시 로그인할 수 없었어요. 팀원과 뒤로 가기를 막는 방법을 논의하다가 이미 나간 사람은 어떻게 돌아올지 생각했어요. 그래서 어느 단계에서 나갔고 서버에 어떤 정보가 남았는지 정리해 백엔드에 확인할 질문을 준비했습니다.</p>
       <nav><a href="https://github.com/kimkc35/Moyeorock-Frontend">개발 기록과 TypeScript 코드 ↗</a></nav>
     </div>
     <aside>
@@ -61,7 +62,7 @@
       <h3>모임장과 팀장을 겸한다면?</h3>
       <div class="chips" id="roles"><button>모임장</button><button>팀장</button></div>
       <output id="request" aria-live="polite"></output>
-      <p>신청 목록을 연동할 때도 역할에 따라 조회 대상이 달랐어요. 모임과 팀의 ID가 모두 7이라서, 대상의 종류까지 확인해야 해요.</p>
+      <p>역할을 바꿔 보세요. 모임과 팀의 ID가 모두 7이라서, 대상의 종류까지 확인해야 해요.</p>
     </aside>
   </article>
   <article id="trashriot">
